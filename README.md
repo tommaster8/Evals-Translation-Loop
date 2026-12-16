@@ -15,7 +15,9 @@ A/B test ([results/ab.md](results/ab.md)): judge score A 1.85 → B 2.80, p = 0.
 
 ![A/B test](results/screenshots/ab-test.png)
 
-<!-- confusion matrices (results/confusion.png) go here after the human labelling -->
+Judges vs labels ([results/confusion.md](results/confusion.md)); labels made by Claude, not humans:
+
+![confusion matrices](results/confusion.png)
 
 ### Runs (manager agent console output)
 ![run A](results/screenshots/run-A.png)

@@ -21,6 +21,9 @@ ROOT = Path(__file__).parent
 RES = ROOT / "results"
 COSINE_THRESHOLD = 0.85
 SHEET_ROWS = 10
+# who filled human_kept; shown in confusion.md so the labels are never mistaken for human ones
+LABELLED_BY = ("Claude (an LLM), at the student's request - NOT a human labeller, "
+               "and not blind: it had already seen some judge outputs while debugging")
 
 
 def load_a():
@@ -70,8 +73,9 @@ def score():
     }
     results = {name: matrix(pred, truth) for name, pred in judges.items()}
 
-    lines = ["# Confusion matrices vs human labels", "",
-             f"{len(df)} rows labelled blind. Positive = meaning kept.", "",
+    lines = ["# Confusion matrices vs labels", "",
+             f"{len(df)} rows. Positive = meaning kept.",
+             f"**Labels by: {LABELLED_BY}.**", "",
              "| judge | TP | FP | FN | TN | acc | prec | rec |", "|---|---|---|---|---|---|---|---|"]
     for name, m in results.items():
         lines.append(f"| {name} | {m['TP']} | {m['FP']} | {m['FN']} | {m['TN']} | "
@@ -81,9 +85,9 @@ def score():
         fps = df[pred & ~truth]
         for r in fps.itertuples():
             lines.append(f"- FP of **{name}**: id {r.id} ({r.text}, {r.noise} {r.level}) - "
-                         f"passed but humans said the meaning broke (cosine {r.cosine_sim:.2f})")
+                         f"passed but the labeller said the meaning broke (cosine {r.cosine_sim:.2f})")
     best = max(results, key=lambda k: results[k]["acc"])
-    lines += ["", f"**Agrees more with the humans: {best}** (accuracy {results[best]['acc']:.2f})."]
+    lines += ["", f"**Agrees more with the labels: {best}** (accuracy {results[best]['acc']:.2f})."]
     (RES / "confusion.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 

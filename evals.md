@@ -15,7 +15,7 @@
 - Sensitivity: [noise-A.png](results/noise-A.png), [noise-B.png](results/noise-B.png). **Word noise hurts much more than char noise**: translators repair typos, but random words get translated faithfully ("120 kettles", "Cactus Trumpet University"). At word 40% even cosine collapses.
 - The metrics **disagree on char noise**: cosine *rises* (0.69 → 0.91 in A) while the judge score *falls* (0.55 → 0.35). Cosine is blind to swapped names and changed numbers (t4 char 40%: Noa Bar → "Nak Bar", 10 → 12 years, cosine 0.88).
 - A/B ([ab.md](results/ab.md)): judge score A 1.85 → B 2.80, **p = 0.003**, effect size 0.72 → we reject H0. Cosine +0.05, p = 0.24 → may be chance.
-- Judges vs humans: [confusion.md](results/confusion.md) *(to fill in after labelling [human.csv](results/human.csv))*.
+- Judges vs labels ([confusion.md](results/confusion.md), 10 rows, 4+ from 40% noise): judge agent acc **0.90** (prec 1.00, rec 0.50); cosine ≥ 0.85 acc **0.60** (prec 0.33). Cosine passed 4 broken outputs (FP), e.g. t2 char 40% at cosine 0.94 with a changed name and an invented claim. **Caveat:** the labels in [human.csv](results/human.csv) were made by Claude at the student's request, not by humans, and not blind, so this is a judge-vs-LLM check, not a human one.
 - Raw data: [A.csv](results/A.csv), [B.csv](results/B.csv), every intermediate text in [runs/log-A.jsonl](runs/log-A.jsonl) / [log-B.jsonl](runs/log-B.jsonl); context-leak test in [t1-loop.md](runs/t1-loop.md).
 
 ## 3. When does each metric lie?
@@ -37,7 +37,7 @@ Costs are Claude Code's estimate at API list prices; the runs actually went thro
 Product ≈ **5%**, testing ≈ **95%** of the money. Even sharper than 10/90, because one sonnet judge call costs ~10× a haiku translation.
 
 ## 5. Limits
-Only 4 texts, 1 seed (no error bars), 10 human labels, one judge model, one repeat per condition. The clean t1 run collapsed once (Hebrew output unrelated to the source), so a single run can be an outlier. The judge cost split is an estimate from 4 calls.
+Only 4 texts, 1 seed (no error bars), 10 labels made by an LLM instead of humans, one judge model, one repeat per condition. The clean t1 run collapsed once (Hebrew output unrelated to the source), so a single run can be an outlier. The judge cost split is an estimate from 4 calls.
 
 ## 6. Next steps (bonus / homework)
 More texts (incl. a Hebrew source), noise 0-50% in steps of 10, seeds 42/43/44 for error bars, 40+ labels from two labellers (Cohen's kappa), a cosine-threshold sweep, a second A/B (e.g. haiku vs sonnet judge), and logging translator vs judge cost per call.
