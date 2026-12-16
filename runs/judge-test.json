@@ -1,0 +1,1 @@
+{"score": 1, "meaning_preserved": false, "names_ok": false, "numbers_ok": true, "negation_ok": false, "invented": false, "cosine_sim": 0.6845, "levenshtein_sim": 0.7595, "reason": "The negation was lost: 'did not approve' became 'approved'. The causal 'because' became the concessive 'although', and the name 'Cohen' changed to 'Kahn'. The year 2025 was kept."}

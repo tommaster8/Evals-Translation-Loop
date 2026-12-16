@@ -1,0 +1,12 @@
+[11/20] t3 none 0.0 cos 0.92 judge 5 OK
+[12/20] t3 char 0.2 cos 0.86 judge 4 OK
+[13/20] t3 char 0.4 cos 0.88 judge 2 FAIL
+[14/20] t3 word 0.2 cos 0.85 judge 3 OK
+[15/20] t3 word 0.4 cos -0.04 judge 1 FAIL
+[16/20] t4 none 0.0 cos 1.00 judge 5 OK
+[17/20] t4 char 0.2 cos 0.97 judge 3 OK
+[18/20] t4 char 0.4 cos 0.92 judge 2 FAIL
+[19/20] t4 word 0.2 cos 0.72 judge 1 FAIL
+[20/20] t4 word 0.4 cos 0.56 judge 1 FAIL
+saved results/B.csv - runs/log-B.jsonl
+80 calls - 3086k tokens in - 96.8k out - $1.54 - 2m13s

@@ -1,0 +1,40 @@
+[ 1/20] t1 none 0.0 cos 1.00 judge 5 OK
+[ 2/20] t1 char 0.2 cos 0.98 judge 5 OK
+[ 3/20] t1 char 0.4 cos 0.97 judge 4 OK
+[ 4/20] t1 word 0.2 cos 0.79 judge 1 FAIL
+[ 5/20] t1 word 0.4 cos 0.32 judge 1 FAIL
+[ 6/20] t2 none 0.0 cos 0.98 judge 5 OK
+[ 7/20] t2 char 0.2 cos 0.98 judge 4 OK
+[ 8/20] t2 char 0.4 cos 0.93 judge 2 FAIL
+[ 9/20] t2 word 0.2 cos 0.66 judge 1 FAIL
+[10/20] t2 word 0.4 cos 0.27 judge 1 FAIL
+Traceback (most recent call last):
+  File "/Users/tomrubin/Desktop/biurl555-ex5/run_loop.py", line 144, in <module>
+    main()
+    ~~~~^^
+  File "/Users/tomrubin/Desktop/biurl555-ex5/run_loop.py", line 124, in main
+    row = fut.result()
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/concurrent/futures/_base.py", line 454, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/Users/tomrubin/Desktop/biurl555-ex5/run_loop.py", line 85, in run_one
+    verdict = parse_judge(reply)
+  File "/Users/tomrubin/Desktop/biurl555-ex5/run_loop.py", line 59, in parse_judge
+    return json.loads(match.group(0)) if match else {"score": None, "meaning_preserved": None}
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/__init__.py", line 371, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 358, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 374, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 213 (char 212)

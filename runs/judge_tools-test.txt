@@ -1,0 +1,3 @@
+pair levenshtein cosine cos_dist
+ORIG vs R1 0.73 0.98 0.02
+ORIG vs R3 0.76 0.68 0.32
